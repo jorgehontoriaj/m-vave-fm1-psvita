@@ -95,5 +95,5 @@ Todas devuelven un código distinto de 0 si algo falla. La integración continua
    - `fm1vita-plugins-src-<versión>.zip`: el código fuente completo y correspondiente de los plugins, que la
      GPL-3.0 obliga a ofrecer con los binarios;
    - `SHA256SUMS`.
-4. Crea una etiqueta `v<versión>` (por ejemplo `v02.20`) y una *release* en GitHub con esos cuatro archivos. El flujo
-   `.github/workflows/release.yml` lo hace solo al subir la etiqueta.
+4. Escribe las notas en `docs/releases/v<versión>.md` y sube una etiqueta `v<versión>` (por ejemplo `v02.20`). El flujo
+   `.github/workflows/release.yml` compila, empaqueta y publica la *release* con esos cuatro archivos y esas notas.

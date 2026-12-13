@@ -43,6 +43,7 @@ jobs:
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" dist/* --clobber
           else
-            gh release create "$GITHUB_REF_NAME" dist/* --title "FM-1 Vita ${GITHUB_REF_NAME#v}" \
-              --notes "Instalación: docs/install.md. Cambios: CHANGELOG.md. Limitaciones: docs/limitations.md."
+            NOTES=docs/releases/$GITHUB_REF_NAME.md            # (the notes, if written for this version)
+            [ -f "$NOTES" ] || { echo "Instalación: docs/install.md. Cambios: CHANGELOG.md. Limitaciones: docs/limitations.md." > /tmp/notes.md; NOTES=/tmp/notes.md; }
+            gh release create "$GITHUB_REF_NAME" dist/* --title "FM-1 Vita ${GITHUB_REF_NAME#v}" --notes-file "$NOTES"
           fi
