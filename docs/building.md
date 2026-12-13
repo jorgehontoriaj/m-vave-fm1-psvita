@@ -10,7 +10,7 @@ partes de VitaSDK que hacen falta para empaquetar: las herramientas de
 En Debian o Ubuntu (también en WSL):
 
 ```sh
-sudo apt install build-essential cmake autoconf automake libtool pkg-config libyaml-dev zlib1g-dev git \
+sudo apt install build-essential cmake autoconf automake libtool pkg-config libyaml-dev libzip-dev zlib1g-dev git \
     gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib llvm \
     python3 python3-pil python3-fonttools python3-numpy python3-scipy \
     pngquant qemu-user zip
@@ -19,7 +19,7 @@ sudo apt install build-essential cmake autoconf automake libtool pkg-config liby
 | Paquete | Para qué |
 | --- | --- |
 | `gcc-arm-none-eabi`, `libnewlib-…`, `libstdc++-…` | Compilar para el Cortex-A9 (Thumb-2, NEON, *float* por hardware) |
-| `cmake`, `autoconf`, `libyaml-dev`, `zlib1g-dev` | Compilar vita-toolchain y libelf |
+| `cmake`, `autoconf`, `libyaml-dev`, `libzip-dev`, `zlib1g-dev` | Compilar vita-toolchain y libelf |
 | `llvm` | `llvm-mc` y `llvm-ar` para los *stubs*; `llvm-readelf` para una comprobación del enlace |
 | `python3`, `python3-pil`, `python3-fonttools`, `python3-numpy`, `python3-scipy` | Generadores de los firmwares (fuentes, tablas, muestras) |
 | `pngquant` | Solo para regenerar las imágenes de LiveArea (`tools/make_assets.py`) |

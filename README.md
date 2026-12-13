@@ -56,7 +56,7 @@ Más detalle en [docs/install.md](docs/install.md). Los controles de la Vita est
 En Debian/Ubuntu (o en WSL):
 
 ```sh
-sudo apt install build-essential cmake autoconf automake libtool pkg-config libyaml-dev zlib1g-dev git \
+sudo apt install build-essential cmake autoconf automake libtool pkg-config libyaml-dev libzip-dev zlib1g-dev git \
     gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib llvm \
     python3 python3-pil python3-fonttools python3-numpy python3-scipy \
     pngquant qemu-user zip

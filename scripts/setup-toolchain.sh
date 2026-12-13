@@ -9,7 +9,7 @@
 #
 #   scripts/setup-toolchain.sh [dir]
 #
-# Debian/Ubuntu packages: build-essential cmake autoconf automake libtool pkg-config libyaml-dev zlib1g-dev llvm git
+# Debian/Ubuntu packages: build-essential cmake autoconf automake libtool pkg-config libyaml-dev libzip-dev zlib1g-dev llvm git
 set -eu
 cd "$(dirname "$0")/.."
 OUT=$(mkdir -p "${1:-deps/vita}" && cd "${1:-deps/vita}" && pwd)
