@@ -1,0 +1,11 @@
+# The firmwares FM-1 Vita builds, each at the commit it was tested with (scripts/fetch-firmwares.sh).
+# name             repository                                       commit                                    licence   built as
+quod               https://github.com/tulpasoftworks/quod           5ea36b56f278256a37427b5ed771ef1ebdf0ebc6  MIT       built-in
+lunar-modulator    https://github.com/ip2k/lunar-modulator          1552b4a53f1d3f22b54bbc5e60fa98eaaa524c6e  MIT/GPL   built-in + plugin
+fm1-base           https://github.com/charlesvestal/fm1-base        f5e3afdd4fe2162fc8ec5f362ecf053d7add8fcc  MPL-2.0   (platform for Haunted)
+haunted-fm1        https://github.com/davidpryan/haunted-fm1        bd031d3722c5e3432392b6e60979379ad2bead1c  MIT       built-in
+Felucca            https://github.com/hugelton/Felucca              f5b8b5d84fa322ec662f8918d78701a7366345d9  GPL-3.0   plugin
+fm1-x0x            https://github.com/charlesvestal/fm1-x0x         7badd547e28feddd5b6b2890f08699213cf50bac  GPL-3.0   plugin
+fm1-tribe          https://github.com/apiel/fm1-tribe               29664b28c9d8b8eb043de0739bf9dd64869958c4  GPL-3.0   plugin
+skiff              https://github.com/illuminus5/skiff              8df2d05dd7ded400a22a272ad514db3619814a8b  GPL-3.0   plugin
+maku               https://github.com/okumurari2/maku               fa6d95aa4c28941d06c724385ed8bb96a880e8c9  GPL-3.0   plugin

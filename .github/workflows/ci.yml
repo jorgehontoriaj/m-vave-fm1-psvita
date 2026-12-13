@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q build-essential cmake autoconf automake libtool pkg-config libyaml-dev \
+            zlib1g-dev gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib llvm \
+            python3 python3-pil python3-fonttools python3-numpy python3-scipy qemu-user zip
+
+      - name: Cache the Vita toolchain
+        uses: actions/cache@v4
+        with:
+          path: deps/vita
+          key: vita-toolchain-${{ runner.os }}-${{ hashFiles('scripts/setup-toolchain.sh') }}
+
+      - name: Toolchain
+        run: scripts/setup-toolchain.sh
+
+      - name: Firmwares
+        run: scripts/fetch-firmwares.sh
+
+      - name: App (VPK)
+        run: ./build.sh vita
+
+      - name: Plugins (and their qemu tests)
+        run: ./build.sh plugins
+
+      - name: Desktop test
+        run: |
+          CORES="lunar quod halflight midnight untrue voicemail worntape tone diag felucca x0x tribe skiff maku" \
+            ./build.sh host
+          mkdir -p build/test-out
+          build/host/host_test build/test-out 60
+
+      - name: ARM test (qemu)
+        run: |
+          ./build.sh armtest
+          qemu-arm -cpu cortex-a9 build/armtest/arm_test
+
+      - name: Upload builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: fm1vita-${{ github.sha }}
+          path: |
+            build/vita/fm1vita.vpk
+            build/plugins/out/*.suprx
+          retention-days: 30
+
+      - name: Upload test output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-output-${{ github.sha }}
+          path: build/test-out
+          retention-days: 7

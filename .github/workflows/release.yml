@@ -1,0 +1,43 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q build-essential cmake autoconf automake libtool pkg-config libyaml-dev \
+            zlib1g-dev gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib llvm \
+            python3 python3-pil python3-fonttools python3-numpy python3-scipy qemu-user zip
+
+      - name: Cache the Vita toolchain
+        uses: actions/cache@v4
+        with:
+          path: deps/vita
+          key: vita-toolchain-${{ runner.os }}-${{ hashFiles('scripts/setup-toolchain.sh') }}
+
+      - name: Build
+        run: |
+          scripts/setup-toolchain.sh
+          scripts/fetch-firmwares.sh
+          VERSION=$(echo "${GITHUB_REF_NAME#v}")
+          VERSION="$VERSION" ./build.sh vita
+          VERSION="$VERSION" ./build.sh plugins
+          scripts/package-release.sh "$VERSION"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* --title "FM-1 Vita ${GITHUB_REF_NAME#v}" \
+            --notes "Instalación: docs/install.md. Cambios: CHANGELOG.md."

@@ -1,0 +1,76 @@
+PLUGINS DE FM-1 VITA
+====================
+
+Instalar
+--------
+1. Copia los archivos .suprx a la carpeta de la Vita:
+
+       ux0:data/fm1vita/plugins/
+
+   (Créala si no existe. Con el FTP de VitaShell: ftp://<ip-de-la-vita>:1337/ux0:/data/fm1vita/plugins/)
+2. Abre FM-1 Vita: los plugins aparecen al final del menú, marcados como PLUGIN.
+3. Si un plugin no carga, el menú muestra el código de error en su lugar. Abre un issue en el repositorio con una
+   foto del menú y el archivo ux0:data/fm1vita/trace.txt (docs/troubleshooting.md).
+
+Cada plugin solo ocupa memoria mientras lo usas: se carga al elegirlo y se descarga al volver al menú
+(START + SELECT un segundo).
+
+
+Plugins de este paquete
+-----------------------
+  lunargpl.suprx  Lunar Modulator GPL (ver abajo)
+  felucca.suprx   Felucca (Leo Kuroshita, Hügelton): 13 motores, 4 pistas, secuenciador de 64 pasos, modo canción,
+                  matriz de modulación. El firmware del que salen los demás.
+  x0x.suprx       X0X (Charles Vestal): groovebox al estilo ReBirth: TR-909, TR-808, dos TB-303 con generador
+                  de acid y troceador de breaks.
+  tribe.suprx     TRIBE (apiel): groovebox de 10 pistas: bombos, voces 909 y 808, 303 en cualquier pista,
+                  16 clips por pista, efectos scatter.
+  skiff.suprx     Skiff (illuminus5): groovebox de 6 pistas, 14 motores y 143 sonidos, acordes, ratchets,
+                  condiciones de disparo y p-locks.
+  maku.suprx      MAKU (okumurari2): máquina de ambiente siempre en marcha; un mundo nuevo y afinado en cada
+                  arranque, pensada para los interludios de un set.
+
+Perillas en los dos sentidos: KNOB1-4 del panel muestran el nombre y el valor que el firmware dibuja en sus
+cuatro tarjetas de perilla, y se mueven cuando cambian dentro del firmware. En MAKU además SELECT, PRESETS y
+ALGORITHM son las tres macros de la pista elegida y KNOB1-4 los volúmenes de las cuatro pistas.
+SELECT, PRESETS y ALGORITHM muestran lo que hacen en cada firmware:
+  Felucca  SELECT: BPM (o lo que diga MENU > SELECT)   ALGORITHM: pista   PRESETS: motor y sonido
+  Skiff    SELECT: BPM, o página con BPM LOCK          ALGORITHM: pista   PRESETS: motor y sonido
+  X0X      SELECT: página (con HOME pulsado, BPM)       ALGORITHM: parte (909, 808, 303A, 303B, BREAK)
+           PRESETS: patrón ("NEXT" si está en cola hasta el compás)
+  TRIBE    SELECT, PRESETS y ALGORITHM: lo que tengan asignado en GLO (volumen, DJ filter, DJ reso, FX1, FX2, BPM)
+  MAKU     las tres macros de la pista elegida (fuera del modo MAKU, como Felucca)
+Su estado (la flash del firmware) se guarda en ux0:data/fm1vita/<plugin>.state y se recupera al volver a abrirlo.
+
+
+lunargpl.suprx: Lunar Modulator GPL
+----------------------------------
+Lunar Modulator (ip2k) compilado con su interruptor GPL encendido. Añade a lo que ya trae el Lunar integrado:
+
+  - Acid Bass: un bajo al estilo del TB-303 (Open303 con los rangos Devilfish y un drive RAT), de fm1-x0x.
+  - Comet Kit: una caja de ritmos al estilo del TR-909, de fm1-x0x (9W9 / ER-99).
+  - Crater Kit: una caja de ritmos al estilo del TR-808, de fm1-x0x (8W8).
+  - Drawbar (órgano de ruedas fónicas), Trio (tres osciladores chip) y Phase Bend (distorsión de fase), de Felucca.
+
+PRESETS cambia de motor; las perillas del panel muestran los parámetros del motor elegido.
+Su estado se guarda aparte del Lunar integrado (lunargpl.state).
+
+
+Licencia y código fuente
+------------------------
+Todos estos plugins son software libre bajo la GNU General Public License, versión 3 (GPL-3.0.txt). Las partes
+con otra licencia que llevan dentro (MIT, Apache-2.0, MPL-2.0, CC0) se listan en NOTICE-plugins.txt y en los
+LICENSING.md de cada firmware (carpeta licencias/).
+
+Su código fuente completo y correspondiente va en fm1vita-plugins-src-<versión>.zip, publicado junto a este
+paquete en la misma release:
+
+  - fm1-vita/: el código de FM-1 Vita (el adaptador de cada firmware, plugin_main.c, newlib_glue.c, build.sh);
+  - firmwares/: el árbol de cada firmware tal como se compiló (los de la familia Felucca con los ganchos de
+    perillas que añade FM-1 Vita, listados en su FE_PATCH.txt) y los archivos que generan sus scripts.
+
+Para compilarlos: ./build.sh plugins (docs/building.md). Los repositorios originales y los commits compilados están
+en NOTICE-plugins.txt.
+
+FM-1 Vita en sí (la app y sus firmwares integrados) sigue siendo MIT. "M-VAVE" y "FM-1" son marcas de sus dueños;
+nada de esto está hecho ni respaldado por M-VAVE.
