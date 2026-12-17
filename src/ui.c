@@ -126,7 +126,7 @@ static int hit(int x, int y)
 }
 
 /* ---- MASTER */
-static volatile int volume = 60;
+static volatile int volume = 80;
 int ui_volume(void) { return volume; }
 void ui_set_volume(int v) { volume = v < 0 ? 0 : v > 100 ? 100 : v; }
 /* MASTER: a square law up to +18 dB (x8) at 100, 0 dB near 35. The firmwares leave the FM-1's headroom (its codec

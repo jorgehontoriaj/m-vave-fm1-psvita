@@ -2,6 +2,11 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). La versión es la `APP_VER` del VPK.
 
+## [02.21] - 2026-12-17
+
+### Corregido
+- El volumen de MASTER por defecto pasa de 60 a 80 para evitar una salida demasiado baja en la primera ejecución.
+
 ## [02.20] - 2026-12-13
 
 Primera versión pública.

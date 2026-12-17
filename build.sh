@@ -34,7 +34,7 @@ VITA=${VITA:-$DEPS/vita}
 case "${1:-vita}" in vita|plugins) need "$VITA/sdk/bin" scripts/setup-toolchain.sh ;; esac
 VITA=$(cd "$VITA" 2>/dev/null && pwd || echo "$VITA")
 TITLE_ID=${TITLE_ID:-FMVT00001}
-VERSION=${VERSION:-02.20}
+VERSION=${VERSION:-02.21}
 HERE=$(pwd)
 J=${J:-2}
 

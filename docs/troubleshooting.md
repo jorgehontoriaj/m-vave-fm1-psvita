@@ -20,8 +20,8 @@ está dañado.
 
 ## Suena bajo
 
-Sube MASTER: por encima de ~35 amplifica hasta +18 dB. Si aparece **LIM**, el limitador está recortando; baja un
-poco. Cada firmware recuerda su propio MASTER.
+Sube MASTER: por encima de ~35 amplifica hasta +18 dB. El valor por defecto es 80; si aparece **LIM**, el limitador
+está recortando; baja un poco. Cada firmware recuerda su propio MASTER.
 
 ## No aparece un plugin
 

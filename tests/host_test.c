@@ -182,6 +182,26 @@ int main(int argc, char **argv)   /* exit status: 0 when every core sounds, draw
     const char *dir = argc > 1 ? argv[1] : ".";
     int vol = argc > 2 ? atoi(argv[2]) : 80, i;
     char path[512];
+    if (ui_volume() != 80) {
+        printf("  FAIL: default MASTER is %d, expected 80\n", ui_volume());
+        core_fails++;
+    }
+    ui_set_volume(35);
+    if (fabsf(ui_gain() - 0.98f) > 0.02f) {
+        printf("  FAIL: MASTER 35 gain is %.4f, expected 0.98\n", ui_gain());
+        core_fails++;
+    }
+    ui_set_volume(60);
+    if (fabsf(ui_gain() - 2.88f) > 0.02f) {
+        printf("  FAIL: MASTER 60 gain is %.4f, expected 2.88\n", ui_gain());
+        core_fails++;
+    }
+    ui_set_volume(80);
+    if (fabsf(ui_gain() - 5.12f) > 0.02f) {
+        printf("  FAIL: MASTER 80 gain is %.4f, expected 5.12\n", ui_gain());
+        core_fails++;
+    }
+    ui_set_volume(vol);
     {                                           /* the menu, as the host fills it (built-in cores here) */
         static ui_menu_item_t it[64];
         for (i = 0; i < FW_CORE_COUNT && i < 64; i++) {
