@@ -2,7 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). La versión es la `APP_VER` del VPK.
 
-## [02.20] - 2026-12-12
+## [02.20] - 2026-12-13
+
+Primera versión pública.
+
+### Añadido
+- Documentación completa (`docs/`), con las limitaciones conocidas (`docs/limitations.md`).
+- Compilación reproducible: toolchain y firmwares fijados, pruebas en el escritorio y en qemu, integración continua
+  y publicación automática de versiones.
 
 ### Cambiado
 - MASTER llega hasta +18 dB; un limitador a −1 dBFS evita la distorsión y muestra **LIM** cuando recorta.

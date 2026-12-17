@@ -1,6 +1,6 @@
 # FM-1 Vita
 
-[![CI](https://github.com/jorgehontoriaj/fm1-vita/actions/workflows/ci.yml/badge.svg)](https://github.com/jorgehontoriaj/fm1-vita/actions/workflows/ci.yml)
+[![CI](https://github.com/jorgehontoriaj/m-vave-fm1-psvita/actions/workflows/ci.yml/badge.svg)](https://github.com/jorgehontoriaj/m-vave-fm1-psvita/actions/workflows/ci.yml)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-blue.svg)](LICENSE)
 [![Plugins: GPL-3.0](https://img.shields.io/badge/plugins-GPL--3.0-orange.svg)](docs/plugins.md)
 
@@ -59,7 +59,7 @@ Más detalle en [docs/install.md](docs/install.md). Los controles de la Vita est
 En Debian/Ubuntu (o en WSL):
 
 ```sh
-sudo apt install build-essential cmake autoconf automake libtool pkg-config libyaml-dev zlib1g-dev git \
+sudo apt install build-essential cmake autoconf automake libtool pkg-config libyaml-dev libzip-dev zlib1g-dev git \
     gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib llvm \
     python3 python3-pil python3-fonttools python3-numpy python3-scipy \
     pngquant qemu-user zip
@@ -83,6 +83,7 @@ Las pruebas (no hace falta una Vita), las variables de `build.sh` y cómo public
 | [docs/architecture.md](docs/architecture.md) | Cómo está hecho: hilos, interfaz `fw_core_t`, audio, estado, plugins |
 | [docs/plugins.md](docs/plugins.md) | El formato de plugin y la familia Felucca |
 | [docs/porting.md](docs/porting.md) | Cómo portar otro firmware |
+| [docs/limitations.md](docs/limitations.md) | Limitaciones conocidas: del hardware, de la app, firmwares que faltan |
 | [docs/troubleshooting.md](docs/troubleshooting.md) | Códigos de error conocidos y cómo informar de un fallo |
 | [CHANGELOG.md](CHANGELOG.md) | Cambios por versión |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Cómo colaborar |
@@ -106,8 +107,8 @@ firmwares.lock  repositorios y commits de los firmwares que se compilan
 
 Probado en una PS Vita real: instala, arranca, el menú carga los plugins, los firmwares se abren y suenan. Las pruebas
 automáticas (escritorio y qemu) cubren sonido, pantalla, perillas en los dos sentidos, guardado y el contrato de
-plugin de los 15 firmwares. Lo que no puede hacer: el firmware de fábrica de M-VAVE (es propietario) ni MIDI/audio
-por USB (la Vita no tiene USB *host*).
+plugin de los 15 firmwares. Lo que no hace, lo que falta por comprobar en una Vita y los firmwares que aún no
+están: [docs/limitations.md](docs/limitations.md).
 
 ## Licencias
 

@@ -10,7 +10,7 @@ partes de VitaSDK que hacen falta para empaquetar: las herramientas de
 En Debian o Ubuntu (también en WSL):
 
 ```sh
-sudo apt install build-essential cmake autoconf automake libtool pkg-config libyaml-dev zlib1g-dev git \
+sudo apt install build-essential cmake autoconf automake libtool pkg-config libyaml-dev libzip-dev zlib1g-dev git \
     gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib llvm \
     python3 python3-pil python3-fonttools python3-numpy python3-scipy \
     pngquant qemu-user zip
@@ -19,7 +19,7 @@ sudo apt install build-essential cmake autoconf automake libtool pkg-config liby
 | Paquete | Para qué |
 | --- | --- |
 | `gcc-arm-none-eabi`, `libnewlib-…`, `libstdc++-…` | Compilar para el Cortex-A9 (Thumb-2, NEON, *float* por hardware) |
-| `cmake`, `autoconf`, `libyaml-dev`, `zlib1g-dev` | Compilar vita-toolchain y libelf |
+| `cmake`, `autoconf`, `libyaml-dev`, `libzip-dev`, `zlib1g-dev` | Compilar vita-toolchain y libelf |
 | `llvm` | `llvm-mc` y `llvm-ar` para los *stubs*; `llvm-readelf` para una comprobación del enlace |
 | `python3`, `python3-pil`, `python3-fonttools`, `python3-numpy`, `python3-scipy` | Generadores de los firmwares (fuentes, tablas, muestras) |
 | `pngquant` | Solo para regenerar las imágenes de LiveArea (`tools/make_assets.py`) |
@@ -95,5 +95,5 @@ Todas devuelven un código distinto de 0 si algo falla. La integración continua
    - `fm1vita-plugins-src-<versión>.zip`: el código fuente completo y correspondiente de los plugins, que la
      GPL-3.0 obliga a ofrecer con los binarios;
    - `SHA256SUMS`.
-4. Crea una etiqueta `v<versión>` (por ejemplo `v02.20`) y una *release* en GitHub con esos cuatro archivos. El flujo
-   `.github/workflows/release.yml` lo hace solo al subir la etiqueta.
+4. Escribe las notas en `docs/releases/v<versión>.md` y sube una etiqueta `v<versión>` (por ejemplo `v02.20`). El flujo
+   `.github/workflows/release.yml` compila, empaqueta y publica la *release* con esos cuatro archivos y esas notas.
