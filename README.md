@@ -10,8 +10,11 @@ SELECT, PRESETS, ALGORITHM, KNOB1–4, los 14 botones, las 27 teclas y la pantal
 
 > **English summary.** FM-1 Vita runs open-source firmwares for the M-VAVE FM-1 synthesizer natively on a PS Vita
 > (homebrew, HENkaku/Ensō). The touch screen shows the FM-1's panel; physical buttons and sticks map to it.
+> Ported to the PS Vita by one of the creators of [DjMirror](https://djmirror.com).
 > MIT firmwares are built into the app; GPL ones ship as loadable `.suprx` plugins. Build and test without a Vita
 > (desktop test, qemu-arm). Documentation is in Spanish; code comments are in English.
+
+Portado a la PS Vita por uno de los creadores de [DjMirror](https://djmirror.com).
 
 ![Lunar Modulator en FM-1 Vita](docs/images/panel-lunar.png)
 
